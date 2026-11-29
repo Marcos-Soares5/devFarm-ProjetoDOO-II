@@ -8,7 +8,7 @@ package br.udesc.doo2.model;
  *
  * @author Marcos
  */
-class ModelItensOrdemCompra {
+class ModelItensOrdemCompras {
     
     
     private int codigo;
@@ -19,7 +19,7 @@ class ModelItensOrdemCompra {
     
     private static int geradorCodigo=0;
 
-    public ModelItensOrdemCompra(ModelInsumo insumo, int quantidade, float precoInsumo) {
+    public ModelItensOrdemCompras(ModelInsumo insumo, int quantidade, float precoInsumo) {
         this.insumo = insumo;
         this.quantidade = quantidade;
         this.precoInsumo = precoInsumo;

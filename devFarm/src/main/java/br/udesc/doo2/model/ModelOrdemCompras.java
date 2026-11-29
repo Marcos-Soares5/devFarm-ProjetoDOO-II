@@ -19,7 +19,7 @@ public class ModelOrdemCompras {
     private String fornecedor;
     private StatusOrdemCompras status;
     
-    private static List<ModelItensOrdemCompra> insumo = new ArrayList<>();
+    private static List<ModelItensOrdemCompras> insumo = new ArrayList<>();
 
     private static int codigoGerador=0;
     
@@ -54,7 +54,7 @@ public class ModelOrdemCompras {
         return fornecedor;
     }
 
-    public static List<ModelItensOrdemCompra> getInsumo() {
+    public static List<ModelItensOrdemCompras> getInsumo() {
         return insumo;
     }
     

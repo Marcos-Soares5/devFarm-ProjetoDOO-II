@@ -8,7 +8,7 @@ import br.udesc.doo2.dao.ListOrdemCompraDAO;
 import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.model.StatusOrdemCompras;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
-import br.udesc.doo2.view.ViewManterOrdemCompra;
+import br.udesc.doo2.view.ViewManterOrdemCompras;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -19,11 +19,11 @@ import java.time.format.DateTimeFormatter;
  */
 public class ControllerManterOrdemCompras {
     
-    private ViewManterOrdemCompra visao;
+    private ViewManterOrdemCompras visao;
     private ModelOrdemCompras OrdemCompra;
     private ManterOrdemComprasRepositorio OrdemCompraDAO;
 
-    public ControllerManterOrdemCompras(ViewManterOrdemCompra visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
+    public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
         this.visao = visao;
         this.OrdemCompraDAO = OrdemCompraDAO;
         
