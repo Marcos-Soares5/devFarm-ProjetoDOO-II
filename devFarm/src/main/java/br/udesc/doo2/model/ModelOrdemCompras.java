@@ -30,7 +30,7 @@ public class ModelOrdemCompras {
         this.dataCriacao = LocalDate.now();
         this.status = StatusOrdemCompras.PENDENTE;
                 
-        this.codigo = ++codigoGerador;
+        
     }
 
     public void setFornecedor(String fornecedor) {
@@ -62,6 +62,14 @@ public class ModelOrdemCompras {
 
     public static List<ModelItensOrdemCompras> getInsumo() {
         return insumo;
+    }
+
+    public void setDataCriacao(LocalDate dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
+    
+    public void setCodigo(){
+        this.codigo = ++codigoGerador;
     }
     
     

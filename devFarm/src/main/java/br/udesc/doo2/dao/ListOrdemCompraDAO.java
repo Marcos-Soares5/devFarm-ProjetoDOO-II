@@ -19,6 +19,7 @@ public class ListOrdemCompraDAO implements ManterOrdemComprasRepositorio{
     
     @Override
     public boolean salvarOrdemCompras(ModelOrdemCompras oc) {
+        oc.setCodigo();
         return ordemCompras.add(oc);
     }
 

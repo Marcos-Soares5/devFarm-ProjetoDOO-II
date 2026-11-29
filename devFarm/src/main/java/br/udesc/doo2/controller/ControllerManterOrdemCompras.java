@@ -10,6 +10,7 @@ import br.udesc.doo2.model.StatusOrdemCompras;
 import br.udesc.doo2.model.table.OrdemCompraTableModel;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
+import java.awt.image.DataBuffer;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -21,18 +22,19 @@ import java.time.format.DateTimeFormatter;
 public class ControllerManterOrdemCompras {
     
     private ViewManterOrdemCompras visao;
-    private ModelOrdemCompras OrdemCompra;
-    private ManterOrdemComprasRepositorio OrdemCompraDAO;
-    private OrdemCompraTableModel OrdemCompraTable;
+    private ModelOrdemCompras ordemCompra;
+    private ManterOrdemComprasRepositorio ordemCompraDAO;
+    private OrdemCompraTableModel ordemCompraTable;
+    private DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     
 
     public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
         this.visao = visao;
-        this.OrdemCompraDAO = OrdemCompraDAO;
+        this.ordemCompraDAO = OrdemCompraDAO;
         
         teste();
         
-        this.OrdemCompraTable = new OrdemCompraTableModel(OrdemCompraDAO.buscaTodasOrdemCompras());
+        this.ordemCompraTable = new OrdemCompraTableModel(OrdemCompraDAO.buscaTodasOrdemCompras());
         
         setTableModel();
         addAcaoBtns();
@@ -40,7 +42,7 @@ public class ControllerManterOrdemCompras {
     }
 
     private void setTableModel() {
-        visao.setTblListagem(OrdemCompraTable);
+        visao.setTblListagem(ordemCompraTable);
     }
     
     public void configuraTela(){
@@ -60,17 +62,19 @@ public class ControllerManterOrdemCompras {
         visao.addAcaoBtnNovo(e -> novaOrdemCompra());
         visao.addAcaoBtnEditar(e -> EditarProduto());
         visao.addAcaoBtnExcluir(e -> ExcluirListagem());
+        
         //detalhes
         visao.addAcaoBtnVoltar(e -> voltarListagem());
+        visao.addAcaoBtnSalvar(e -> UpdateOrInsertOC());
+        visao.addAcaoBtnExcluirDetalhe(e -> ExcluirDetalhe());
     }
 
     public void novaOrdemCompra(){
         //criar um produto zerado
-        if (OrdemCompra == null)
-            OrdemCompra = new ModelOrdemCompras();
+        ordemCompra = new ModelOrdemCompras();
         
         //carregar produto
-        carregarOrdem(OrdemCompra);
+        carregarOrdem(ordemCompra);
         
         //abrir a tela
         AbrirDetalhe();
@@ -99,10 +103,10 @@ public class ControllerManterOrdemCompras {
     private void EditarProduto() {
         //Pegar o produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
-        OrdemCompra = OrdemCompraTable.getOrdemCompra(linhaSelecionada);
+        ordemCompra = ordemCompraTable.getOrdemCompra(linhaSelecionada);
                 
         //carregarProduto
-        carregarOrdem(OrdemCompra);
+        carregarOrdem(ordemCompra);
         
         //AbrirDetelhe
         AbrirDetalhe();
@@ -112,15 +116,30 @@ public class ControllerManterOrdemCompras {
         //Produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
         
-        OrdemCompra = OrdemCompraTable.getOrdemCompra(linhaSelecionada);
-        
-        //remover o produto do DAO
-        if (OrdemCompraDAO.deleteOrdemCompra(OrdemCompra)){
-            visao.apresentaMensagem("Ordem de compra excluida!");
-            OrdemCompraTable.atualiza(OrdemCompraDAO.buscaTodasOrdemCompras());
+        if (linhaSelecionada < 0){
+            visao.apresentaMensagem("Selecione uma Ordem de Compra");
+            return;
         }
         
-        //
+        ordemCompra = ordemCompraTable.getOrdemCompra(linhaSelecionada);
+        
+        //remover o produto do DAO
+        if (ordemCompraDAO.deleteOrdemCompra(ordemCompra)){
+            visao.apresentaMensagem("Ordem de compra excluida!");
+            ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+        }
+    }
+    
+    private void ExcluirDetalhe(){
+        if (ordemCompra == null)
+            return;
+        
+        if (ordemCompraDAO.deleteOrdemCompra(ordemCompra)){
+            
+            visao.exibirListagem(true);
+            ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+            visao.apresentaMensagem("Ordem de Compra Excluida!");
+        } 
     }
 
     private void teste() {
@@ -134,10 +153,63 @@ public class ControllerManterOrdemCompras {
         
         oc2.setStatus(StatusOrdemCompras.FINALIZADA);
         
-        OrdemCompraDAO.salvarOrdemCompras(oc1);
-        OrdemCompraDAO.salvarOrdemCompras(oc2);
-        OrdemCompraDAO.salvarOrdemCompras(oc3);
+        ordemCompraDAO.salvarOrdemCompras(oc1);
+        ordemCompraDAO.salvarOrdemCompras(oc2);
+        ordemCompraDAO.salvarOrdemCompras(oc3);
     }
+    
+    public void salvarOrdemCompra(){
+        //gets
+        String fornecedor = visao.getFornecedor();
+        LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
+        StatusOrdemCompras status = visao.getStatusDetalhe();
+        
+        
+        
+        //sets no produto
+        ordemCompra.setFornecedor(fornecedor);
+        ordemCompra.setDataCriacao(Data);
+        ordemCompra.setStatus(status);
+        
+        //salvar no dao
+        ordemCompraDAO.salvarOrdemCompras(ordemCompra);
+                
+        visao.apresentaMensagem("Produto salvo");
+        
+        ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+        
+        ordemCompra = null;
+    }
+    
+    public void UpdateOrInsertOC(){
+        
+        if (ordemCompra.getCodigo() < 1){
+            salvarOrdemCompra();
+        } else {
+            AtualizarOrdemCompra();
+        }
+        
+        visao.exibirListagem(true);
+        
+    }
+
+    private void AtualizarOrdemCompra() {
+        
+        //gets
+        String fornecedor = visao.getFornecedor();
+        LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
+        StatusOrdemCompras status = visao.getStatusDetalhe();
+        
+        //sets
+        ordemCompra.setFornecedor(fornecedor);
+        ordemCompra.setDataCriacao(Data);
+        ordemCompra.setStatus(status);
+        
+        ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+        
+        visao.apresentaMensagem("Produto atualizado!");
+    }
+        
 
     
     

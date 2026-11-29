@@ -5,6 +5,7 @@
 package br.udesc.doo2.model.table;
 
 import br.udesc.doo2.model.ModelOrdemCompras;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -23,7 +24,7 @@ public class OrdemCompraTableModel extends AbstractTableModel {
     private final int COLUNA_STATUS = 3;
     
     public OrdemCompraTableModel(List<ModelOrdemCompras> oc) {
-        this.oc = oc;
+        this.oc = new ArrayList<>(oc);
     }
     
     
@@ -67,10 +68,7 @@ public class OrdemCompraTableModel extends AbstractTableModel {
     }
     
     public void atualiza(List<ModelOrdemCompras> ocAtualizada){
-        oc.clear();
-        
-        oc.addAll(ocAtualizada);
-        
+        this.oc = new ArrayList<>(ocAtualizada);
         fireTableDataChanged();
     }
     
