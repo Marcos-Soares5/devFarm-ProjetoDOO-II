@@ -6,11 +6,11 @@ package br.udesc.doo2.controller;
 
 import br.udesc.doo2.dao.ListOrdemCompraDAO;
 import br.udesc.doo2.model.ModelOrdemCompras;
-import br.udesc.doo2.model.StatusOrdemCompras;
-import br.udesc.doo2.model.table.OrdemCompraTableModel;
+import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
+import br.udesc.doo2.model.table.ModelTableItensOrdemCompra;
+import br.udesc.doo2.model.table.ModelTableOrdemCompra;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
-import java.awt.image.DataBuffer;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -24,16 +24,15 @@ public class ControllerManterOrdemCompras {
     private ViewManterOrdemCompras visao;
     private ModelOrdemCompras ordemCompra;
     private ManterOrdemComprasRepositorio ordemCompraDAO;
-    private OrdemCompraTableModel ordemCompraTable;
+    private ModelTableOrdemCompra tableOrdem;
     private DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    
+    private ModelTableItensOrdemCompra tableItens;
 
     public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
         this.visao = visao;
         this.ordemCompraDAO = OrdemCompraDAO;
-        
-        
-        this.ordemCompraTable = new OrdemCompraTableModel(OrdemCompraDAO.buscaTodasOrdemCompras());
+        this.tableOrdem = new ModelTableOrdemCompra(OrdemCompraDAO.buscaTodasOrdemCompras());
+        this.tableItens = new ModelTableItensOrdemCompra();
         
         setTableModel();
         addAcaoBtns();
@@ -41,7 +40,8 @@ public class ControllerManterOrdemCompras {
     }
 
     private void setTableModel() {
-        visao.setTblListagem(ordemCompraTable);
+        visao.setTblListagem(tableOrdem);
+        visao.setTblInsumosDetalhes(tableItens);
     }
     
     public void configuraTela(){
@@ -102,7 +102,7 @@ public class ControllerManterOrdemCompras {
     private void EditarProduto() {
         //Pegar o produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
-        ordemCompra = ordemCompraTable.getOrdemCompra(linhaSelecionada);
+        ordemCompra = tableOrdem.getOrdemCompra(linhaSelecionada);
                 
         //carregarProduto
         carregarOrdem(ordemCompra);
@@ -120,12 +120,12 @@ public class ControllerManterOrdemCompras {
             return;
         }
         
-        ordemCompra = ordemCompraTable.getOrdemCompra(linhaSelecionada);
+        ordemCompra = tableOrdem.getOrdemCompra(linhaSelecionada);
         
         //remover o produto do DAO
         if (ordemCompraDAO.deleteOrdemCompra(ordemCompra)){
             visao.apresentaMensagem("Ordem de compra excluida!");
-            ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+            tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
         }
     }
     
@@ -136,7 +136,7 @@ public class ControllerManterOrdemCompras {
         if (ordemCompraDAO.deleteOrdemCompra(ordemCompra)){
             
             visao.exibirListagem(true);
-            ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+            tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
             visao.apresentaMensagem("Ordem de Compra Excluida!");
         } 
     }
@@ -146,7 +146,7 @@ public class ControllerManterOrdemCompras {
         //gets
         String fornecedor = visao.getFornecedor();
         LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
-        StatusOrdemCompras status = visao.getStatusDetalhe();
+        EnumStatusOrdemCompras status = visao.getStatusDetalhe();
         
         
         
@@ -160,7 +160,7 @@ public class ControllerManterOrdemCompras {
                 
         visao.apresentaMensagem("Produto salvo");
         
-        ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+        tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
         
         ordemCompra = null;
     }
@@ -182,14 +182,14 @@ public class ControllerManterOrdemCompras {
         //gets
         String fornecedor = visao.getFornecedor();
         LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
-        StatusOrdemCompras status = visao.getStatusDetalhe();
+        EnumStatusOrdemCompras status = visao.getStatusDetalhe();
         
         //sets
         ordemCompra.setFornecedor(fornecedor);
         ordemCompra.setDataCriacao(Data);
         ordemCompra.setStatus(status);
         
-        ordemCompraTable.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+        tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
         
         visao.apresentaMensagem("Produto atualizado!");
     }

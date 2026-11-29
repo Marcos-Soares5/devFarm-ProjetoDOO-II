@@ -13,7 +13,7 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author Marcos
  */
-public class OrdemCompraTableModel extends AbstractTableModel {
+public class ModelTableOrdemCompra extends AbstractTableModel {
 
     private List<ModelOrdemCompras> oc;
 
@@ -23,7 +23,7 @@ public class OrdemCompraTableModel extends AbstractTableModel {
     private final int COLUNA_DATACRIACAO = 2;
     private final int COLUNA_STATUS = 3;
     
-    public OrdemCompraTableModel(List<ModelOrdemCompras> oc) {
+    public ModelTableOrdemCompra(List<ModelOrdemCompras> oc) {
         this.oc = new ArrayList<>(oc);
     }
     
@@ -46,7 +46,7 @@ public class OrdemCompraTableModel extends AbstractTableModel {
     
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        ModelOrdemCompras oc = this.oc.get(rowIndex);String valor = null;
+        ModelOrdemCompras oc = this.oc.get(rowIndex);
         
         switch(columnIndex){
             

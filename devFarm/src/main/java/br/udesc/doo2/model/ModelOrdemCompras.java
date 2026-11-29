@@ -4,6 +4,7 @@
  */
 package br.udesc.doo2.model;
 
+import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -19,16 +20,16 @@ public class ModelOrdemCompras {
     private int codigo;
     private String fornecedor;
     private LocalDate dataCriacao;
-    private StatusOrdemCompras status;
+    private EnumStatusOrdemCompras status;
     
-    private static List<ModelItensOrdemCompras> insumo = new ArrayList<>();
+    private List<ModelItensOrdemCompras> itens = new ArrayList<>();
 
     private static int codigoGerador=0;
     
     public ModelOrdemCompras() {
         
         this.dataCriacao = LocalDate.now();
-        this.status = StatusOrdemCompras.PENDENTE;
+        this.status = EnumStatusOrdemCompras.PENDENTE;
                 
         
     }
@@ -37,11 +38,11 @@ public class ModelOrdemCompras {
         this.fornecedor = fornecedor;
     }
 
-    public void setStatus(StatusOrdemCompras status) {
+    public void setStatus(EnumStatusOrdemCompras status) {
         this.status = status;
     }
     
-    public StatusOrdemCompras getStatus() {
+    public EnumStatusOrdemCompras getStatus() {
         return this.status;
     }
 
@@ -60,8 +61,12 @@ public class ModelOrdemCompras {
         return fornecedor;
     }
 
-    public static List<ModelItensOrdemCompras> getInsumo() {
-        return insumo;
+    public List<ModelItensOrdemCompras> getInsumo() {
+        return itens;
+    }
+    
+    public boolean addInsumo(ModelItensOrdemCompras itens){
+        return this.itens.add(itens);
     }
 
     public void setDataCriacao(LocalDate dataCriacao) {

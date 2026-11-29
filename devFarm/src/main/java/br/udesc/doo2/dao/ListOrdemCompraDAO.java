@@ -5,7 +5,7 @@
 package br.udesc.doo2.dao;
 
 import br.udesc.doo2.model.ModelOrdemCompras;
-import br.udesc.doo2.model.StatusOrdemCompras;
+import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +39,7 @@ public class ListOrdemCompraDAO implements ManterOrdemComprasRepositorio{
         oc1.setFornecedor("Teste 1");
         oc2.setFornecedor("Teste 2");
         oc3.setFornecedor("Teste 3");
-        oc2.setStatus(StatusOrdemCompras.FINALIZADA);
+        oc2.setStatus(EnumStatusOrdemCompras.FINALIZADA);
         salvarOrdemCompras(oc1);
         salvarOrdemCompras(oc2);
         salvarOrdemCompras(oc3);

@@ -8,7 +8,7 @@ package br.udesc.doo2.model;
  *
  * @author Marcos
  */
-class ModelItensOrdemCompras {
+public class ModelItensOrdemCompras {
     
     
     private int codigo;

@@ -6,14 +6,15 @@ package br.udesc.doo2.view;
 
 import br.udesc.doo2.model.ModelInsumo;
 import br.udesc.doo2.model.ModelOrdemCompras;
-import br.udesc.doo2.model.StatusOrdemCompras;
-import br.udesc.doo2.model.table.OrdemCompraTableModel;
+import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
+import br.udesc.doo2.model.table.ModelTableItensOrdemCompra;
+import br.udesc.doo2.model.table.ModelTableOrdemCompra;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.plaf.OptionPaneUI;
+
 
 /**
  *
@@ -379,17 +380,18 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     public void inicializarCbFiltro(){
         cbFiltro.removeAllItems();
         
-        for (StatusOrdemCompras s : StatusOrdemCompras.values()){
+       
+        for (EnumStatusOrdemCompras s : EnumStatusOrdemCompras.values()){
             cbFiltro.addItem(s);
         }
     }
     
-    public StatusOrdemCompras getCbFiltro(){
-        return (StatusOrdemCompras) cbFiltro.getSelectedItem();
+    public EnumStatusOrdemCompras getCbFiltro(){
+        return (EnumStatusOrdemCompras) cbFiltro.getSelectedItem();
     }
     
     //tabela
-    public void setTblListagem(OrdemCompraTableModel ordemCompraTable){
+    public void setTblListagem(ModelTableOrdemCompra ordemCompraTable){
         tblListagem.setModel(ordemCompraTable);
     }
     
@@ -441,8 +443,8 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         return txtData.getText();
     }
     
-    public StatusOrdemCompras getStatusDetalhe(){
-        return (StatusOrdemCompras) cbStatusDetalhe.getSelectedItem();
+    public EnumStatusOrdemCompras getStatusDetalhe(){
+        return (EnumStatusOrdemCompras) cbStatusDetalhe.getSelectedItem();
     }
     
     public ModelInsumo getInsumo(){
@@ -459,7 +461,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         
         cbStatusDetalhe.removeAllItems();
         
-        for (StatusOrdemCompras s : StatusOrdemCompras.values()){
+        for (EnumStatusOrdemCompras s : EnumStatusOrdemCompras.values()){
             cbStatusDetalhe.addItem(s);
         }
     }
@@ -469,6 +471,10 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         for (ModelInsumo insumo : insumos){
             cbInsumo.addItem(insumo);
         }
+    }
+    
+    public void setTblInsumosDetalhes(ModelTableItensOrdemCompra itens){
+        tblInsumosDetalhes.setModel(itens);
     }
     
     //acoes botoes
@@ -499,7 +505,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         txtFornecedor.setText(forncedor);
     }
     
-    public void setCbStatusDetalhe(StatusOrdemCompras status){
+    public void setCbStatusDetalhe(EnumStatusOrdemCompras status){
         cbStatusDetalhe.setSelectedItem(status);
     }
 
@@ -512,9 +518,9 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnSalvar;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JComboBox<StatusOrdemCompras> cbFiltro;
+    private javax.swing.JComboBox<EnumStatusOrdemCompras> cbFiltro;
     private javax.swing.JComboBox<ModelInsumo> cbInsumo;
-    private javax.swing.JComboBox<StatusOrdemCompras> cbStatusDetalhe;
+    private javax.swing.JComboBox<EnumStatusOrdemCompras> cbStatusDetalhe;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
