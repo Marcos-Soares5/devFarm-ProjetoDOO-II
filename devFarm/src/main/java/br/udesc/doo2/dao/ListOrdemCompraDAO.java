@@ -4,7 +4,7 @@
  */
 package br.udesc.doo2.dao;
 
-import br.udesc.doo2.model.ModelOrdemCompra;
+import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,20 +15,20 @@ import java.util.List;
  */
 public class ListOrdemCompraDAO implements ManterOrdemComprasRepositorio{
 
-    private static List<ModelOrdemCompra> ordemCompras = new ArrayList<>();
+    private static List<ModelOrdemCompras> ordemCompras = new ArrayList<>();
     
     @Override
-    public boolean salvarOrdemCompras(ModelOrdemCompra oc) {
+    public boolean salvarOrdemCompras(ModelOrdemCompras oc) {
         return ordemCompras.add(oc);
     }
 
     @Override
-    public List<ModelOrdemCompra> buscaTodasOrdemCompras() {
+    public List<ModelOrdemCompras> buscaTodasOrdemCompras() {
         return ordemCompras;
     }
 
     @Override
-    public boolean deleteOrdemCompra(ModelOrdemCompra oc) {
+    public boolean deleteOrdemCompra(ModelOrdemCompras oc) {
         return ordemCompras.remove(oc);
     }
     

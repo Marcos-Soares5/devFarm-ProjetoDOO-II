@@ -13,14 +13,14 @@ import java.util.List;
  *
  * @author Marcos
  */
-public class ViewManterOrdemCompras extends javax.swing.JFrame {
+public class ViewManterOrdemCompra extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewManterOrdemCompras.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewManterOrdemCompra.class.getName());
 
     /**
      * Creates new form viewManterOrdemCompras
      */
-    public ViewManterOrdemCompras() {
+    public ViewManterOrdemCompra() {
         initComponents();
         
         inicializarCbFiltro();

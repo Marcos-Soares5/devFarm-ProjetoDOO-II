@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author Marcos
  */
-public class ModelOrdemCompra {
+public class ModelOrdemCompras {
     
     private int codigo;
     private String dataCriacao;
@@ -23,7 +23,7 @@ public class ModelOrdemCompra {
 
     private static int codigoGerador=0;
     
-    public ModelOrdemCompra(String dataCriacao, String fornecedor, StatusOrdemCompras status) {
+    public ModelOrdemCompras(String dataCriacao, String fornecedor, StatusOrdemCompras status) {
         this.dataCriacao = dataCriacao;
         this.fornecedor = fornecedor;
         this.status = status;

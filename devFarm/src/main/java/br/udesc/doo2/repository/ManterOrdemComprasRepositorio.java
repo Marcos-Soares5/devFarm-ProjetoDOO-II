@@ -4,7 +4,7 @@
  */
 package br.udesc.doo2.repository;
 
-import br.udesc.doo2.model.ModelOrdemCompra;
+import br.udesc.doo2.model.ModelOrdemCompras;
 import java.util.List;
 
 /**
@@ -13,9 +13,9 @@ import java.util.List;
  */
 public interface ManterOrdemComprasRepositorio {
     
-    public boolean salvarOrdemCompras(ModelOrdemCompra oc);
+    public boolean salvarOrdemCompras(ModelOrdemCompras oc);
     
-    public List<ModelOrdemCompra> buscaTodasOrdemCompras();
+    public List<ModelOrdemCompras> buscaTodasOrdemCompras();
     
-    public boolean deleteOrdemCompra(ModelOrdemCompra oc);
+    public boolean deleteOrdemCompra(ModelOrdemCompras oc);
 }

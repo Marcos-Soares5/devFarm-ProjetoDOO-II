@@ -5,10 +5,10 @@
 package br.udesc.doo2.controller;
 
 import br.udesc.doo2.dao.ListOrdemCompraDAO;
-import br.udesc.doo2.model.ModelOrdemCompra;
+import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.model.StatusOrdemCompras;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
-import br.udesc.doo2.view.ViewManterOrdemCompras;
+import br.udesc.doo2.view.ViewManterOrdemCompra;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -19,11 +19,11 @@ import java.time.format.DateTimeFormatter;
  */
 public class ControllerManterOrdemCompras {
     
-    private ViewManterOrdemCompras visao;
-    private ModelOrdemCompra OrdemCompra;
+    private ViewManterOrdemCompra visao;
+    private ModelOrdemCompras OrdemCompra;
     private ManterOrdemComprasRepositorio OrdemCompraDAO;
 
-    public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
+    public ControllerManterOrdemCompras(ViewManterOrdemCompra visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
         this.visao = visao;
         this.OrdemCompraDAO = OrdemCompraDAO;
         
@@ -52,7 +52,7 @@ public class ControllerManterOrdemCompras {
         
         //criar um produto zerado
         if (OrdemCompra == null)
-            OrdemCompra = new ModelOrdemCompra(data, "Teste", StatusOrdemCompras.PENDENTE);
+            OrdemCompra = new ModelOrdemCompras(data, "Teste", StatusOrdemCompras.PENDENTE);
         
         //carregar produto
         carregarOrdem(OrdemCompra);
@@ -63,7 +63,7 @@ public class ControllerManterOrdemCompras {
         
     }
     
-    public void carregarOrdem(ModelOrdemCompra oc){
+    public void carregarOrdem(ModelOrdemCompras oc){
         visao.setDateDetalhe(oc.getDataCriacao());
         visao.setFornecedor(oc.getFornecedor());
         visao.setCbStatusDetalhe(oc.getStatus());
