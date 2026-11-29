@@ -29,6 +29,7 @@ public class ControllerManterInsumo extends ControllerManutencaoPadrao {
     @Override
     protected void apresentarTela() {
         visao.iniciaTela();
+        filtrar();
     }
 
     @Override

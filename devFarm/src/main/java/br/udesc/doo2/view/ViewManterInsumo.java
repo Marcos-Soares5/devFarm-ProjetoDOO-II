@@ -7,10 +7,13 @@ package br.udesc.doo2.view;
 import br.udesc.doo2.exception.ExcecaoInsumo;
 import br.udesc.doo2.model.ModelInsumo;
 import br.udesc.doo2.model.enumerador.EnumTipoInsumo;
+import br.udesc.doo2.utils.ComparadorInsumoDescricao;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -58,6 +61,7 @@ public class ViewManterInsumo extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         cbTipoInsumo = new javax.swing.JComboBox<>();
         chkAtivo = new javax.swing.JCheckBox();
+        jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -76,10 +80,10 @@ public class ViewManterInsumo extends javax.swing.JFrame {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.Integer.class, java.lang.Float.class, java.lang.Float.class, java.lang.Boolean.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
             boolean[] canEdit = new boolean [] {
-                false, true, true, true, true, true
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -91,8 +95,6 @@ public class ViewManterInsumo extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(tblInsumos);
-
-        cbFiltroTipoInsumo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ModelInsumo" }));
 
         jLabel5.setText("Filtros:");
 
@@ -175,7 +177,7 @@ public class ViewManterInsumo extends javax.swing.JFrame {
 
         pnlDetalhe.setEnabled(false);
 
-        jLabel1.setText("Descrição do Medicamento");
+        jLabel1.setText("Descrição do Insumo");
 
         jLabel2.setText("Quantidade");
 
@@ -188,6 +190,7 @@ public class ViewManterInsumo extends javax.swing.JFrame {
         jScrollPane2.setViewportView(txtDescricao);
 
         txtValorTotal.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#,###.00"))));
+        txtValorTotal.setEnabled(false);
 
         txtValorUnitario.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#,###.00"))));
 
@@ -195,9 +198,9 @@ public class ViewManterInsumo extends javax.swing.JFrame {
 
         jLabel4.setText("Valor Unitário");
 
-        cbTipoInsumo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         chkAtivo.setText("Ativo?");
+
+        jLabel9.setText("Tipo de Insumo");
 
         javax.swing.GroupLayout pnlDetalheLayout = new javax.swing.GroupLayout(pnlDetalhe);
         pnlDetalhe.setLayout(pnlDetalheLayout);
@@ -223,18 +226,19 @@ public class ViewManterInsumo extends javax.swing.JFrame {
                                     .addComponent(jLabel4)
                                     .addComponent(txtValorUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel3)
-                                    .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(chkAtivo))))
                         .addGap(0, 256, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDetalheLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(pnlDetalheLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(spnQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(59, 59, 59)
-                .addComponent(cbTipoInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(57, 57, 57)
-                .addComponent(chkAtivo)
+                .addGroup(pnlDetalheLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spnQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(42, 42, 42)
+                .addGroup(pnlDetalheLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cbTipoInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlDetalheLayout.setVerticalGroup(
@@ -247,7 +251,9 @@ public class ViewManterInsumo extends javax.swing.JFrame {
                     .addGroup(pnlDetalheLayout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel2)
+                        .addGroup(pnlDetalheLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel9))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlDetalheLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(spnQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -299,8 +305,8 @@ public class ViewManterInsumo extends javax.swing.JFrame {
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnSalvar;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JComboBox<String> cbFiltroTipoInsumo;
-    private javax.swing.JComboBox<String> cbTipoInsumo;
+    private javax.swing.JComboBox<Object> cbFiltroTipoInsumo;
+    private javax.swing.JComboBox<Object> cbTipoInsumo;
     private javax.swing.JCheckBox chkAtivo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -310,6 +316,7 @@ public class ViewManterInsumo extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JPanel pnlDetalhe;
@@ -333,6 +340,8 @@ public class ViewManterInsumo extends javax.swing.JFrame {
      */
     public ViewManterInsumo() {
         initComponents();
+        inicializaCbTipoInsumo();
+        addAcaoAtualizarValorTotal();
 //        DefaultTableModel modeloTabela = new DefaultTableModel(
 //            new Object[]{"Código", "Descrição", "Quantidade", "Valor unitário", "Valor total", "Status"}, 0
 //        );
@@ -342,6 +351,38 @@ public class ViewManterInsumo extends javax.swing.JFrame {
     public void iniciaTela() {
         setVisible(true);
         tabPrincipal.setEnabledAt(1, false);
+    }
+    
+    public void addAcaoAtualizarValorTotal() {
+        spnQuantidade.addChangeListener(e -> atualizarValorTotal());
+        txtValorUnitario.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                atualizarValorTotal();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                atualizarValorTotal();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                atualizarValorTotal();
+            }
+        });
+    }
+    
+    public void inicializaCbTipoInsumo(){
+        cbFiltroTipoInsumo.addItem("Todos");
+        for (EnumTipoInsumo item : EnumTipoInsumo.values()) {
+            cbFiltroTipoInsumo.addItem(item);
+        }
+        
+        cbTipoInsumo.addItem("Todos");
+        for (EnumTipoInsumo item : EnumTipoInsumo.values()) {
+            cbTipoInsumo.addItem(item);
+        }
     }
     
     public void apresentarMensagem(String msg) {
@@ -420,9 +461,10 @@ public class ViewManterInsumo extends javax.swing.JFrame {
 
     public void apresentarInsumos(List<ModelInsumo> insumos) {
         insumosExibidos = new ArrayList<>(insumos);
+        insumosExibidos.sort(new ComparadorInsumoDescricao());
         DefaultTableModel modeloTabela = (DefaultTableModel) tblInsumos.getModel();
         modeloTabela.setRowCount(0);
-        for (ModelInsumo insumo : insumos) {
+        for (ModelInsumo insumo : insumosExibidos) {
             modeloTabela.addRow(new Object[]{
                 insumo.getCodigo(),
                 insumo.getDescricao(),
@@ -487,11 +529,11 @@ public class ViewManterInsumo extends javax.swing.JFrame {
     }
 
     public EnumTipoInsumo getTipo() throws ExcecaoInsumo {
-        EnumTipoInsumo tipo = (EnumTipoInsumo) cbTipoInsumo.getSelectedItem();
-        if (tipo == null) {
+        Object selecionado = cbTipoInsumo.getSelectedItem();
+        if (!(selecionado instanceof EnumTipoInsumo)) {
             throw new ExcecaoInsumo("Selecione o tipo do insumo");
         }
-        return tipo;
+        return (EnumTipoInsumo) selecionado;
     }
 
     public int getQuantidade() throws ExcecaoInsumo {
@@ -519,9 +561,9 @@ public class ViewManterInsumo extends javax.swing.JFrame {
         return chkAtivo.isSelected();
     }
     
-    private void atualizarValorTotal() throws ExcecaoInsumo {
+    private void atualizarValorTotal() {
         try {
-            double total = ((Integer) spnQuantidade.getValue()) * getValorUnitario();
+            double total = ((Integer) spnQuantidade.getValue()) * Double.parseDouble(txtValorUnitario.getText().trim().replace(',', '.'));
             txtValorTotal.setText(formatarValor(total));
         } catch (NumberFormatException ex) {
             txtValorTotal.setText("");
