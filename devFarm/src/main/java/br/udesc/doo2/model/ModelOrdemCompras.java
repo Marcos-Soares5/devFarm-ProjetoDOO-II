@@ -4,6 +4,8 @@
  */
 package br.udesc.doo2.model;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -15,18 +17,19 @@ import java.util.List;
 public class ModelOrdemCompras {
     
     private int codigo;
-    private String dataCriacao;
     private String fornecedor;
+    private LocalDate dataCriacao;
     private StatusOrdemCompras status;
     
     private static List<ModelItensOrdemCompras> insumo = new ArrayList<>();
 
     private static int codigoGerador=0;
     
-    public ModelOrdemCompras(String dataCriacao, String fornecedor, StatusOrdemCompras status) {
-        this.dataCriacao = dataCriacao;
-        this.fornecedor = fornecedor;
-        this.status = status;
+    public ModelOrdemCompras() {
+        
+        this.dataCriacao = LocalDate.now();
+        this.status = StatusOrdemCompras.PENDENTE;
+                
         this.codigo = ++codigoGerador;
     }
 
@@ -47,7 +50,10 @@ public class ModelOrdemCompras {
     }
 
     public String getDataCriacao() {
-        return dataCriacao;
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String data = this.dataCriacao.format(fmt);
+        
+        return data;
     }
 
     public String getFornecedor() {

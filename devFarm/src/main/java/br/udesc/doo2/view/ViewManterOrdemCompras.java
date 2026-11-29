@@ -5,9 +5,15 @@
 package br.udesc.doo2.view;
 
 import br.udesc.doo2.model.ModelInsumo;
+import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.model.StatusOrdemCompras;
+import br.udesc.doo2.model.table.OrdemCompraTableModel;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.plaf.OptionPaneUI;
 
 /**
  *
@@ -23,8 +29,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     public ViewManterOrdemCompras() {
         initComponents();
         
-        inicializarCbFiltro();
-        inicializaCbStatusDetalhe();
+        
     }
 
     /**
@@ -356,6 +361,10 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         setVisible(apresentar);
     }
     
+    public void apresentaMensagem(String mensagem){
+        JOptionPane.showMessageDialog(null, mensagem);
+    }
+    
     
     //Listagem
     
@@ -378,6 +387,17 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     public StatusOrdemCompras getCbFiltro(){
         return (StatusOrdemCompras) cbFiltro.getSelectedItem();
     }
+    
+    //tabela
+    public void setTblListagem(OrdemCompraTableModel ordemCompraTable){
+        tblListagem.setModel(ordemCompraTable);
+    }
+    
+    public int getTblListagemSelecionado(){
+        return tblListagem.getSelectedRow();
+    }
+    
+    
     
     //acoes botoes
     
@@ -436,8 +456,12 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     //sets
     
     public void inicializaCbStatusDetalhe(){
-        cbStatusDetalhe.addItem(StatusOrdemCompras.PENDENTE);
-        cbStatusDetalhe.addItem(StatusOrdemCompras.FINALIZADO);
+        
+        cbStatusDetalhe.removeAllItems();
+        
+        for (StatusOrdemCompras s : StatusOrdemCompras.values()){
+            cbStatusDetalhe.addItem(s);
+        }
     }
     
     public void inicializaCbInsumo(List<ModelInsumo> insumos){
@@ -465,6 +489,9 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     }
     
     public void setDateDetalhe(String data){
+        //DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        //String DataFormatada = data.format(fmt);
+        
         txtData.setText(data);
     }
     

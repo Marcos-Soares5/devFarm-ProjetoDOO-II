@@ -9,8 +9,7 @@ package br.udesc.doo2.model;
  * @author Marcos
  */
 public enum StatusOrdemCompras {
-    TODOS,
     PENDENTE,
-    FINALIZADO;
+    FINALIZADA;
     
 }
