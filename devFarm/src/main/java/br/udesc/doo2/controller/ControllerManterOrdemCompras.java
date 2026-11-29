@@ -32,7 +32,6 @@ public class ControllerManterOrdemCompras {
         this.visao = visao;
         this.ordemCompraDAO = OrdemCompraDAO;
         
-        teste();
         
         this.ordemCompraTable = new OrdemCompraTableModel(OrdemCompraDAO.buscaTodasOrdemCompras());
         
@@ -142,21 +141,6 @@ public class ControllerManterOrdemCompras {
         } 
     }
 
-    private void teste() {
-        ModelOrdemCompras oc1 = new ModelOrdemCompras();
-        ModelOrdemCompras oc2 = new ModelOrdemCompras();
-        ModelOrdemCompras oc3 = new ModelOrdemCompras();
-        
-        oc1.setFornecedor("Teste 1");
-        oc2.setFornecedor("Teste 2");
-        oc3.setFornecedor("Teste 3");
-        
-        oc2.setStatus(StatusOrdemCompras.FINALIZADA);
-        
-        ordemCompraDAO.salvarOrdemCompras(oc1);
-        ordemCompraDAO.salvarOrdemCompras(oc2);
-        ordemCompraDAO.salvarOrdemCompras(oc3);
-    }
     
     public void salvarOrdemCompra(){
         //gets
