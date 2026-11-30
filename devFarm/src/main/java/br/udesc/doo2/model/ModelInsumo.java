@@ -84,8 +84,6 @@ public class ModelInsumo extends ModelPadrao{
 
     @Override
     public String toString() {
-        return "Insumo{" + "codigo=" + codigo + ", descricao=" + descricao + ", tipo=" + tipo
-                + ", quantidade=" + quantidade + ", valorUnitario=" + valorUnitario
-                + ", ativo=" + ativo + '}';
+        return descricao;
     }
 }

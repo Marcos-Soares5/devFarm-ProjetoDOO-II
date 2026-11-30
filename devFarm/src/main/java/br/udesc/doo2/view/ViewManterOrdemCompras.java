@@ -48,7 +48,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         pnlFiltro = new javax.swing.JPanel();
         lbStatus = new javax.swing.JLabel();
         cbFiltro = new javax.swing.JComboBox<>();
-        btnBuscar = new javax.swing.JButton();
+        btnFiltrar = new javax.swing.JButton();
         btnNovo = new javax.swing.JButton();
         btnEditar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
@@ -95,7 +95,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
 
         lbStatus.setText("Status");
 
-        btnBuscar.setText("Buscar");
+        btnFiltrar.setText("Filtrar");
 
         javax.swing.GroupLayout pnlFiltroLayout = new javax.swing.GroupLayout(pnlFiltro);
         pnlFiltro.setLayout(pnlFiltroLayout);
@@ -107,7 +107,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
                     .addGroup(pnlFiltroLayout.createSequentialGroup()
                         .addComponent(cbFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnBuscar))
+                        .addComponent(btnFiltrar))
                     .addComponent(lbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -119,7 +119,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlFiltroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cbFiltro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBuscar))
+                    .addComponent(btnFiltrar))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
 
@@ -156,7 +156,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
                         .addComponent(btnEditar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnExcluir))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(pnlFiltro, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -268,7 +268,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
                         .addComponent(cbInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 488, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(76, 76, 76)
                         .addComponent(spQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(pnlItensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtTotal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnAdicionarItem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))))
@@ -344,7 +344,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 22, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(tabPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 590, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -380,15 +380,20 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     public void inicializarCbFiltro(){
         cbFiltro.removeAllItems();
         
-       
+        cbFiltro.addItem("Todos");
+        
         for (EnumStatusOrdemCompras s : EnumStatusOrdemCompras.values()){
             cbFiltro.addItem(s);
         }
     }
     
     public EnumStatusOrdemCompras getCbFiltro(){
-        return (EnumStatusOrdemCompras) cbFiltro.getSelectedItem();
+        // (EnumStatusOrdemCompras) cbFiltro.getSelectedItem();
+        
+        Object selecionado = cbFiltro.getSelectedItem();
+        return (selecionado instanceof EnumStatusOrdemCompras) ? (EnumStatusOrdemCompras) selecionado : null;
     }
+    
     
     //tabela
     public void setTblListagem(ModelTableOrdemCompra ordemCompraTable){
@@ -403,8 +408,8 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     
     //acoes botoes
     
-    public void addAcaoBtnBuscar(ActionListener acao){
-        btnBuscar.addActionListener(acao);
+    public void addAcaoBtnFiltrar(ActionListener acao){
+        btnFiltrar.addActionListener(acao);
     }
     
     public void addAcaoBtnEditar(ActionListener acao){
@@ -467,6 +472,7 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
     }
     
     public void inicializaCbInsumo(List<ModelInsumo> insumos){
+        cbInsumo.removeAllItems();
         
         for (ModelInsumo insumo : insumos){
             cbInsumo.addItem(insumo);
@@ -515,14 +521,14 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionarItem;
-    private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnExcluir;
     private javax.swing.JButton btnExcluirDetalhe;
+    private javax.swing.JButton btnFiltrar;
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnSalvar;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JComboBox<EnumStatusOrdemCompras> cbFiltro;
+    private javax.swing.JComboBox<Object> cbFiltro;
     private javax.swing.JComboBox<ModelInsumo> cbInsumo;
     private javax.swing.JComboBox<EnumStatusOrdemCompras> cbStatusDetalhe;
     private javax.swing.JPanel jPanel1;

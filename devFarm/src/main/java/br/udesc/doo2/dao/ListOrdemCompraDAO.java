@@ -60,6 +60,20 @@ public class ListOrdemCompraDAO implements ManterOrdemComprasRepositorio{
     public boolean deleteOrdemCompra(ModelOrdemCompras oc) {
         return ordemCompras.remove(oc);
     }
+
+    @Override
+    public List<ModelOrdemCompras> filtrar(EnumStatusOrdemCompras filtro) {
+        
+        List<ModelOrdemCompras> listFiltro = new ArrayList<>();
+        
+        for (ModelOrdemCompras oc : buscaTodasOrdemCompras()){
+            if (oc.getStatus() == filtro){
+                listFiltro.add(oc);
+            }
+        }
+        
+        return listFiltro;
+    }
     
     
     

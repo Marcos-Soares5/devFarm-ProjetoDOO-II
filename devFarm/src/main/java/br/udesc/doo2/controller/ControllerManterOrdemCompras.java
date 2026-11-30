@@ -18,6 +18,8 @@ import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -46,33 +48,31 @@ public class ControllerManterOrdemCompras {
         configuraTela();
     }
 
-    private void setTableModel() {
+    public void setTableModel() {
         visao.setTblListagem(tableOrdem);
         visao.setTblInsumosDetalhes(tableItens);
     }
     
     public void configuraTela(){
-        
         visao.inicializarCbFiltro();
         visao.inicializaCbStatusDetalhe();
         visao.inicializaCbInsumo(insumoDAO.buscarTodos());
-        
         visao.enableDetalhe(false);
-        
         visao.exibirTela(true);
         
     }
     
-    private void addAcaoBtns() {
+    public void addAcaoBtns() {
         //listagem
         visao.addAcaoBtnNovo(e -> novaOrdemCompra());
-        visao.addAcaoBtnEditar(e -> EditarProduto());
-        visao.addAcaoBtnExcluir(e -> ExcluirListagem());
+        visao.addAcaoBtnEditar(e -> editarProduto());
+        visao.addAcaoBtnExcluir(e -> excluirListagem());
+        visao.addAcaoBtnFiltrar(e -> filtrar());
         
         //detalhes
         visao.addAcaoBtnVoltar(e -> voltarListagem());
-        visao.addAcaoBtnSalvar(e -> UpdateOrInsertOC());
-        visao.addAcaoBtnExcluirDetalhe(e -> ExcluirDetalhe());
+        visao.addAcaoBtnSalvar(e -> updateOrInsertOC());
+        visao.addAcaoBtnExcluirDetalhe(e -> excluirDetalhe());
         visao.addAcaoBtnAdicionarItem(e -> adicionarInsumo());
     }
 
@@ -84,9 +84,7 @@ public class ControllerManterOrdemCompras {
         carregarOrdem(ordemCompra);
         
         //abrir a tela
-        AbrirDetalhe();
-        
-        
+        abrirDetalhe();
     }
     
     public void carregarOrdem(ModelOrdemCompras oc){
@@ -97,19 +95,19 @@ public class ControllerManterOrdemCompras {
         tableItens.addItens(oc.getInsumo());
     }
     
-    private void AbrirDetalhe() {
+    public void abrirDetalhe() {
         visao.exibirDetalhes(true);
         visao.enableDetalhe(true);
         visao.enableListagem(false);
     }
 
-    private void voltarListagem() {
+    public void voltarListagem() {
         visao.exibirListagem(true);
         visao.enableListagem(true);
         visao.enableDetalhe(false);
     }
 
-    private void EditarProduto() {
+    public void editarProduto() {
         //Pegar o produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
         ordemCompra = tableOrdem.getOrdemCompra(linhaSelecionada);
@@ -118,10 +116,10 @@ public class ControllerManterOrdemCompras {
         carregarOrdem(ordemCompra);
         
         //AbrirDetelhe
-        AbrirDetalhe();
+        abrirDetalhe();
     }
     
-    private void ExcluirListagem() {
+    public void excluirListagem() {
         //Produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
         
@@ -139,7 +137,7 @@ public class ControllerManterOrdemCompras {
         }
     }
     
-    private void ExcluirDetalhe(){
+    public void excluirDetalhe(){
         if (ordemCompra == null)
             return;
         
@@ -150,15 +148,12 @@ public class ControllerManterOrdemCompras {
             visao.apresentaMensagem("Ordem de Compra Excluida!");
         } 
     }
-
     
     public void salvarOrdemCompra(){
         //gets
         String fornecedor = visao.getFornecedor();
         LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
         EnumStatusOrdemCompras status = visao.getStatusDetalhe();
-        
-        
         
         //sets no produto
         ordemCompra.setFornecedor(fornecedor);
@@ -175,19 +170,19 @@ public class ControllerManterOrdemCompras {
         ordemCompra = null;
     }
     
-    public void UpdateOrInsertOC(){
+    public void updateOrInsertOC(){
         
         if (ordemCompra.getCodigo() < 1){
             salvarOrdemCompra();
         } else {
-            AtualizarOrdemCompra();
+            atualizarOrdemCompra();
         }
         
         visao.exibirListagem(true);
         
     }
 
-    private void AtualizarOrdemCompra() {
+    public void atualizarOrdemCompra() {
         
         //gets
         String fornecedor = visao.getFornecedor();
@@ -204,7 +199,7 @@ public class ControllerManterOrdemCompras {
         visao.apresentaMensagem("Produto atualizado!");
     }
 
-    private void adicionarInsumo() {
+    public void adicionarInsumo() {
         //get
         ModelInsumo insumo = visao.getInsumo();
         int quantidade = visao.getQuantidade();
@@ -219,6 +214,23 @@ public class ControllerManterOrdemCompras {
         
       
         tableItens.addItens(ordemCompra.getInsumo());
+    }
+
+    private void filtrar() {
+        //get filtro
+        EnumStatusOrdemCompras filtro = visao.getCbFiltro();
+        
+        if (filtro == null){
+            tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
+            return;
+        }
+        
+        //filtro
+        List<ModelOrdemCompras> listFiltro= new ArrayList<>(ordemCompraDAO.filtrar(filtro));
+        
+        //atualiza tabela
+        tableOrdem.atualiza(listFiltro);
+        
     }
         
 

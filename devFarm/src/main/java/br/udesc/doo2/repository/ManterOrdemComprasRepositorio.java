@@ -5,6 +5,7 @@
 package br.udesc.doo2.repository;
 
 import br.udesc.doo2.model.ModelOrdemCompras;
+import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
 import java.util.List;
 
 /**
@@ -18,4 +19,6 @@ public interface ManterOrdemComprasRepositorio {
     public List<ModelOrdemCompras> buscaTodasOrdemCompras();
     
     public boolean deleteOrdemCompra(ModelOrdemCompras oc);
+    
+    public List<ModelOrdemCompras> filtrar(EnumStatusOrdemCompras status);
 }
