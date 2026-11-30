@@ -4,11 +4,16 @@
  */
 package br.udesc.doo2.controller;
 
+import br.udesc.doo2.dao.DAOPadrao;
+import br.udesc.doo2.dao.ListInsumoDAO;
 import br.udesc.doo2.dao.ListOrdemCompraDAO;
+import br.udesc.doo2.model.ModelInsumo;
 import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
+import br.udesc.doo2.model.enumerador.EnumTipoInsumo;
 import br.udesc.doo2.model.table.ModelTableItensOrdemCompra;
 import br.udesc.doo2.model.table.ModelTableOrdemCompra;
+import br.udesc.doo2.repository.ManterInsumoRepositorio;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
 import java.time.LocalDate;
@@ -24,13 +29,15 @@ public class ControllerManterOrdemCompras {
     private ViewManterOrdemCompras visao;
     private ModelOrdemCompras ordemCompra;
     private ManterOrdemComprasRepositorio ordemCompraDAO;
+    private ManterInsumoRepositorio insumoDAO;
     private ModelTableOrdemCompra tableOrdem;
     private DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private ModelTableItensOrdemCompra tableItens;
 
-    public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO) {
+    public ControllerManterOrdemCompras(ViewManterOrdemCompras visao, ManterOrdemComprasRepositorio OrdemCompraDAO, ManterInsumoRepositorio insumoDAO ) {
         this.visao = visao;
         this.ordemCompraDAO = OrdemCompraDAO;
+        this.insumoDAO = insumoDAO;
         this.tableOrdem = new ModelTableOrdemCompra(OrdemCompraDAO.buscaTodasOrdemCompras());
         this.tableItens = new ModelTableItensOrdemCompra();
         
@@ -48,7 +55,7 @@ public class ControllerManterOrdemCompras {
         
         visao.inicializarCbFiltro();
         visao.inicializaCbStatusDetalhe();
-       
+        visao.inicializaCbInsumo(insumoDAO.buscarTodos());
         
         visao.enableDetalhe(false);
         
@@ -66,6 +73,7 @@ public class ControllerManterOrdemCompras {
         visao.addAcaoBtnVoltar(e -> voltarListagem());
         visao.addAcaoBtnSalvar(e -> UpdateOrInsertOC());
         visao.addAcaoBtnExcluirDetalhe(e -> ExcluirDetalhe());
+        visao.addAcaoBtnAdicionarItem(e -> adicionarInsumo());
     }
 
     public void novaOrdemCompra(){
@@ -85,6 +93,8 @@ public class ControllerManterOrdemCompras {
         visao.setDateDetalhe(oc.getDataCriacao());
         visao.setFornecedor(oc.getFornecedor());
         visao.setCbStatusDetalhe(oc.getStatus());
+        
+        tableItens.addItens(oc.getInsumo());
     }
     
     private void AbrirDetalhe() {
@@ -192,6 +202,23 @@ public class ControllerManterOrdemCompras {
         tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
         
         visao.apresentaMensagem("Produto atualizado!");
+    }
+
+    private void adicionarInsumo() {
+        //get
+        ModelInsumo insumo = visao.getInsumo();
+        int quantidade = visao.getQuantidade();
+        
+        ordemCompra.addInsumo(insumo, quantidade);
+        
+        //atualizar valor
+        visao.setTotal("R$" + ordemCompra.getValorTotal());
+        
+        //apresentarTela
+        visao.apresentaMensagem("Item Adicionado a Ordem de Compra");
+        
+      
+        tableItens.addItens(ordemCompra.getInsumo());
     }
         
 

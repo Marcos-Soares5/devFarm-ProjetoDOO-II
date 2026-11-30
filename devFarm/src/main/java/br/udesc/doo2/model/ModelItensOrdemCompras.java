@@ -14,15 +14,15 @@ public class ModelItensOrdemCompras {
     private int codigo;
     private ModelInsumo insumo;
     private int quantidade;
-    private float precoInsumo;
-    private float valorTotal;
+    private double precoInsumo;
+    private double valorTotal;
     
     private static int geradorCodigo=0;
 
-    public ModelItensOrdemCompras(ModelInsumo insumo, int quantidade, float precoInsumo) {
+    public ModelItensOrdemCompras(ModelInsumo insumo, int quantidade) {
         this.insumo = insumo;
         this.quantidade = quantidade;
-        this.precoInsumo = precoInsumo;
+        this.precoInsumo = insumo.getValorUnitario();
         
         this.valorTotal = quantidade * precoInsumo;
         
@@ -30,7 +30,7 @@ public class ModelItensOrdemCompras {
     }
 
     public int getCodigo() {
-        return codigo;
+        return this.codigo;
     }
 
     public ModelInsumo getInsumo() {
@@ -41,7 +41,7 @@ public class ModelItensOrdemCompras {
         return quantidade;
     }
 
-    public float getValorTotal() {
+    public double getValorTotal() {
         return valorTotal;
     }
     

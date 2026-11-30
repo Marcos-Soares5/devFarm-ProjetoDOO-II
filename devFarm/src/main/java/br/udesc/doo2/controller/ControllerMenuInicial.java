@@ -21,7 +21,7 @@ import br.udesc.doo2.view.ViewMenuInicial;
 public class ControllerMenuInicial extends ControllerManutencaoPadrao {
     
     private ViewMenuInicial visao;
-
+    private ManterInsumoRepositorio manterInsumoRepositorio = new ListInsumoDAO();
 
     public ControllerMenuInicial(ViewMenuInicial visao) {
         this.visao = visao;
@@ -41,7 +41,7 @@ public class ControllerMenuInicial extends ControllerManutencaoPadrao {
     
     private void addAcaoManterInsumos() {
         ViewManterInsumo viewManterInsumo = new ViewManterInsumo();
-        ManterInsumoRepositorio manterInsumoRepositorio = new ListInsumoDAO();
+        
         ControllerManterInsumo controllerManterInsumo = new ControllerManterInsumo(viewManterInsumo, manterInsumoRepositorio);
     }
     
@@ -49,7 +49,7 @@ public class ControllerMenuInicial extends ControllerManutencaoPadrao {
         ViewManterOrdemCompras viewManterOrdemCompras = new ViewManterOrdemCompras();
         ManterOrdemComprasRepositorio manterOrdemComprasRepositorio = new ListOrdemCompraDAO();
         
-        ControllerManterOrdemCompras ControllerManterOrdemCompras = new ControllerManterOrdemCompras(viewManterOrdemCompras, manterOrdemComprasRepositorio);
+        ControllerManterOrdemCompras ControllerManterOrdemCompras = new ControllerManterOrdemCompras(viewManterOrdemCompras, manterOrdemComprasRepositorio, manterInsumoRepositorio);
     }
 
     

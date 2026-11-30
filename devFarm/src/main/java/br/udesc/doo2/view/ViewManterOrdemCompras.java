@@ -477,6 +477,10 @@ public class ViewManterOrdemCompras extends javax.swing.JFrame {
         tblInsumosDetalhes.setModel(itens);
     }
     
+    public void setTotal(String valor){
+        txtTotal.setText(valor);
+    }
+    
     //acoes botoes
     public void addAcaoBtnAdicionarItem(ActionListener acao){
         btnAdicionarItem.addActionListener(acao);

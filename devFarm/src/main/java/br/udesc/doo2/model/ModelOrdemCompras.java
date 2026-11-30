@@ -65,8 +65,10 @@ public class ModelOrdemCompras {
         return itens;
     }
     
-    public boolean addInsumo(ModelItensOrdemCompras itens){
-        return this.itens.add(itens);
+    public boolean addInsumo(ModelInsumo insumo, int quantidade){
+        ModelItensOrdemCompras item = new ModelItensOrdemCompras(insumo,quantidade);
+        
+        return this.itens.add(item);
     }
 
     public void setDataCriacao(LocalDate dataCriacao) {
@@ -75,6 +77,16 @@ public class ModelOrdemCompras {
     
     public void setCodigo(){
         this.codigo = ++codigoGerador;
+    }
+    
+    public double getValorTotal(){
+        double total = 0;
+        
+        for (ModelItensOrdemCompras item : getInsumo()){
+            total = total + item.getValorTotal();
+        }
+        
+        return total;
     }
     
     

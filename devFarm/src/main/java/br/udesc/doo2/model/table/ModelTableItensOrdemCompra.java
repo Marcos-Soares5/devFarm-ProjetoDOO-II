@@ -15,18 +15,19 @@ import br.udesc.doo2.model.ModelItensOrdemCompras;
  */
 public class ModelTableItensOrdemCompra extends AbstractTableModel {
 
-    private List<ModelItensOrdemCompras> itens;
+    private List<ModelItensOrdemCompras> itens = new ArrayList<>();
     
-    private final String nomeColunas[] = {"COD.", "Descrição", "QTD", "Preço", "Total"}; 
+    private final String nomeColunas[] = {"Cod.", "Descrição", "Quantidade", "Preço", "Total"}; 
     
     private final int COLUNA_CODIGO = 0;
     private final int COLUNA_DESCRICAO = 1;
     private final int COLUNA_QUANTIDADE = 2;
-    private final int COLUNA_PRECO = 4;
-    private final int COLUNA_TOTAL = 5;
+    private final int COLUNA_PRECO = 3;
+    private final int COLUNA_TOTAL = 4;
     
     public void addItens(List<ModelItensOrdemCompras> itens){
         this.itens = new ArrayList<>(itens);
+        fireTableDataChanged();
     }
     
     @Override

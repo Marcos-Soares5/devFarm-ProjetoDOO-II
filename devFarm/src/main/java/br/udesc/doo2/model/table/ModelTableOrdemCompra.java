@@ -17,11 +17,12 @@ public class ModelTableOrdemCompra extends AbstractTableModel {
 
     private List<ModelOrdemCompras> oc;
 
-    private final String[] nomeColunas = {"COD.", "Fornecedor", "Data Criação", "Status"};
+    private final String[] nomeColunas = {"COD.", "Fornecedor", "Data Criação", "Status", "Total"};
     private final int COLUNA_COD = 0;
     private final int COLUNA_FORNECEDOR = 1;
     private final int COLUNA_DATACRIACAO = 2;
     private final int COLUNA_STATUS = 3;
+    private final int COLUNA_TOTAL = 4;
     
     public ModelTableOrdemCompra(List<ModelOrdemCompras> oc) {
         this.oc = new ArrayList<>(oc);
@@ -58,6 +59,8 @@ public class ModelTableOrdemCompra extends AbstractTableModel {
                 return oc.getDataCriacao();
             case COLUNA_STATUS:
                 return oc.getStatus();
+            case COLUNA_TOTAL:
+                return "R$" + oc.getValorTotal();
         }
         
         return null;
