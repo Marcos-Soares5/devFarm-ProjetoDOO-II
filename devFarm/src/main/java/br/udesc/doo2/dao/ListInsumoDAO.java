@@ -46,9 +46,7 @@
 //         return insumo.isVinculadoOrdemCompra();
 //     }
 //
-//     /**
-//      * Dados de exemplo só para poder testar a tela.
-//      */
+//     
 //     private void carregarDadosExemplo() {
 //         registros.add(new ModelInsumo("Ração Inicial Leitões", EnumTipoInsumo.RACAO, 1200, 4.80));
 //         registros.add(new ModelInsumo("Ração Crescimento", EnumTipoInsumo.RACAO, 800, 3.90));

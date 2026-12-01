@@ -11,44 +11,9 @@ import java.util.List;
 public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
 
     public JPAOrdemCompraDAO() {
-        carregarDadosExemplo();
+        //carregarDadosExemplo();
     }
-
-    private void carregarDadosExemplo() {
-        if (!buscaTodasOrdemCompras().isEmpty()) {
-            return;
-        }
-        ModelOrdemCompras oc1 = new ModelOrdemCompras();
-        ModelOrdemCompras oc2 = new ModelOrdemCompras();
-        ModelOrdemCompras oc3 = new ModelOrdemCompras();
-        oc1.setFornecedor("Teste 1");
-        oc2.setFornecedor("Teste 2");
-        oc3.setFornecedor("Teste 3");
-        oc2.setStatus(EnumStatusOrdemCompras.FINALIZADA);
-
-        ModelInsumo amoxicilina = buscarInsumoPorDescricao("Amoxicilina Injetável");
-        if (amoxicilina != null) {
-            oc1.addInsumo(amoxicilina, 10);
-        }
-
-        salvarOrdemCompras(oc1);
-        salvarOrdemCompras(oc2);
-        salvarOrdemCompras(oc3);
-    }
-
-    private ModelInsumo buscarInsumoPorDescricao(String descricao) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            List<ModelInsumo> lista = em.createQuery(
-                    "FROM ModelInsumo i WHERE i.descricao = :descricao", ModelInsumo.class)
-                    .setParameter("descricao", descricao)
-                    .getResultList();
-            return lista.isEmpty() ? null : lista.get(0);
-        } finally {
-            em.close();
-        }
-    }
-
+    
     @Override
     public boolean salvarOrdemCompras(ModelOrdemCompras oc) {
         EntityManager em = JPAUtil.getEntityManager();
@@ -115,5 +80,40 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
             em.close();
         }
     }
+    
+    //    private void carregarDadosExemplo() {
+//        if (!buscaTodasOrdemCompras().isEmpty()) {
+//            return;
+//        }
+//        ModelOrdemCompras oc1 = new ModelOrdemCompras();
+//        ModelOrdemCompras oc2 = new ModelOrdemCompras();
+//        ModelOrdemCompras oc3 = new ModelOrdemCompras();
+//        oc1.setFornecedor("Teste 1");
+//        oc2.setFornecedor("Teste 2");
+//        oc3.setFornecedor("Teste 3");
+//        oc2.setStatus(EnumStatusOrdemCompras.FINALIZADA);
+//
+//        ModelInsumo amoxicilina = buscarInsumoPorDescricao("Amoxicilina Injetável");
+//        if (amoxicilina != null) {
+//            oc1.addInsumo(amoxicilina, 10);
+//        }
+//
+//        salvarOrdemCompras(oc1);
+//        salvarOrdemCompras(oc2);
+//        salvarOrdemCompras(oc3);
+//    }
+
+//    private ModelInsumo buscarInsumoPorDescricao(String descricao) {
+//        EntityManager em = JPAUtil.getEntityManager();
+//        try {
+//            List<ModelInsumo> lista = em.createQuery(
+//                    "FROM ModelInsumo i WHERE i.descricao = :descricao", ModelInsumo.class)
+//                    .setParameter("descricao", descricao)
+//                    .getResultList();
+//            return lista.isEmpty() ? null : lista.get(0);
+//        } finally {
+//            em.close();
+//        }
+//    }
 
 }

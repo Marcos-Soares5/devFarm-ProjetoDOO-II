@@ -191,7 +191,8 @@ public class ControllerManterOrdemCompras {
             if (ordemCompra.isFinalizada() && ordemCompra.getCodigo() > 0){
                 throw new ExcecaoOrdem("Não é possível alterar uma Ordem de Compra finalizada");
             }
-
+            
+            //verifico se já tem o codigo, se tive é um update
             boolean ordemNova = ordemCompra.getCodigo() < 1;
 
             preencherOrdemComDadosDaTela();

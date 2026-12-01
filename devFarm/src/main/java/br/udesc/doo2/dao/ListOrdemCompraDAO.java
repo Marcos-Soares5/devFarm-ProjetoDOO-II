@@ -27,10 +27,8 @@
 //         carregarDadosExemplo();
 //     }
 //
-//     /**
-//      * Dados de exemplo só para testar a tela. Carrega uma única vez, porque o
-//      * menu cria um novo DAO toda vez que a tela de ordens é aberta.
-//      */
+//     
+//      
 //     private void carregarDadosExemplo() {
 //         if (exemploCarregado) {
 //             return;
