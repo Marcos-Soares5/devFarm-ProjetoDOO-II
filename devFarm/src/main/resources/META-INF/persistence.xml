@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Persistence Unit (slides "Persistence Unit" e "persistence.xml SQLite" do PDF).
+    Local obrigatório: src/main/resources/META-INF/persistence.xml
+-->
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence">
+    <persistence-unit name="devfarm" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Entidades (no PDF aparece só o nome simples; aqui vai o nome completo do pacote) -->
+        <class>br.udesc.doo2.model.ModelInsumo</class>
+        <class>br.udesc.doo2.model.ModelOrdemCompras</class>
+        <class>br.udesc.doo2.model.ModelItensOrdemCompras</class>
+
+        <properties>
+            <!-- Driver e URL do SQLite: o banco fica no arquivo devfarm.db (criado na pasta do projeto) -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:devfarm.db"/>
+
+            <!-- Dialeto do SQLite (módulo hibernate-community-dialects, ver pom.xml) -->
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+
+            <!-- update: cria as tabelas automaticamente se não existirem (não apaga dados) -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

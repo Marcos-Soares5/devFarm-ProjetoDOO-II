@@ -1,0 +1,3 @@
+/devFarm/target/
+# NOVO: arquivo do banco SQLite, criado automaticamente na primeira execução
+/devFarm/devfarm.db
