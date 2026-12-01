@@ -17,7 +17,7 @@ public class ModelTableItensOrdemCompra extends AbstractTableModel {
 
     private List<ModelItensOrdemCompras> itens = new ArrayList<>();
     
-    private final String nomeColunas[] = {"Cod.", "Descrição", "Quantidade", "Preço", "Total"}; 
+    private final String nomeColunas[] = {"Cod. Produto", "Descrição", "Quantidade", "Preço", "Total"}; 
     
     private final int COLUNA_CODIGO = 0;
     private final int COLUNA_DESCRICAO = 1;
@@ -51,7 +51,7 @@ public class ModelTableItensOrdemCompra extends AbstractTableModel {
         
         switch(columnIndex){
             case COLUNA_CODIGO:
-                return item.getCodigo();
+                return item.getInsumo().getCodigo();
             case COLUNA_DESCRICAO:
                 return item.getInsumo().getDescricao();
             case COLUNA_QUANTIDADE:

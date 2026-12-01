@@ -7,7 +7,46 @@
     <packaging>jar</packaging>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>26</maven.compiler.release>
+        <maven.compiler.release>19</maven.compiler.release>
         <exec.mainClass>br.udesc.doo2.app.DevFarm</exec.mainClass>
     </properties>
+
+    <!--
+        NOVO (JPA): dependências conforme o slide "Dependências Maven JPA + Hibernate"
+        do PDF JDBC_e_JPA, usando SQLite como banco (arquivo, sem servidor).
+    -->
+    <dependencies>
+        <!-- Hibernate: implementação da JPA (PDF: hibernate-core 6.5.2.Final) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.5.2.Final</version>
+        </dependency>
+
+        <!-- Driver JDBC do SQLite (PDF: sqlite-jdbc 3.46.1.3) -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.46.1.3</version>
+        </dependency>
+
+        <!-- API da JPA (PDF: jakarta.persistence-api 3.1.0) -->
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+            <version>3.1.0</version>
+        </dependency>
+
+        <!--
+            Dialeto do SQLite para o Hibernate 6. O PDF não mostra essa dependência, mas o
+            Hibernate 6 não traz dialeto de SQLite no core: ele está neste módulo "community".
+            No AulaJPA (Hibernate 5) o equivalente era a dependência sqlite-dialect.
+            Versão igual à do hibernate-core.
+        -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-community-dialects</artifactId>
+            <version>6.5.2.Final</version>
+        </dependency>
+    </dependencies>
 </project>

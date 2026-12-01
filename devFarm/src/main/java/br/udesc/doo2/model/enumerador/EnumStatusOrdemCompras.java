@@ -9,18 +9,7 @@ package br.udesc.doo2.model.enumerador;
  * @author Marcos
  */
 public enum EnumStatusOrdemCompras {
+    PENDENTE,
+    FINALIZADA;
     
-    PENDENTE("Pendente"),
-    FINALIZADA("Finalizada");
-    
-    private final String descricao;
-    
-    private EnumStatusOrdemCompras(String descricao) {
-        this.descricao = descricao;
-    }
-
-    @Override
-    public String toString() {
-        return descricao;
-    }
 }

@@ -44,6 +44,8 @@ public class ControllerManterInsumo extends ControllerManutencaoPadrao {
     }
     
     public void filtrar() {
+        // Atualiza os totais por tipo (Map) exibidos na tela: ao abrir e após salvar/excluir/ativar
+        visao.apresentarTotaisPorTipo(repositorio.totalPorTipo());
         try {
             EnumTipoInsumo tipo = visao.getFiltroTipo();
             String descricao = visao.getFiltroDescricao();

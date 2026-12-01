@@ -22,6 +22,7 @@ public class ViewMenuInicial extends javax.swing.JFrame {
     }
     
     public void iniciaTela() {
+        setLocationRelativeTo(null);
         setVisible(true);
     }
     

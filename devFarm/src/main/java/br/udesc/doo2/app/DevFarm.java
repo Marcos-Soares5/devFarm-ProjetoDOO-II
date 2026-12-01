@@ -7,7 +7,7 @@ package br.udesc.doo2.app;
 import br.udesc.doo2.controller.ControllerManterOrdemCompras;
 import br.udesc.doo2.controller.ControllerManutencaoPadrao;
 import br.udesc.doo2.controller.ControllerMenuInicial;
-import br.udesc.doo2.dao.ListOrdemCompraDAO;
+// ANTES: import br.udesc.doo2.dao.ListOrdemCompraDAO;  (não era usado; a classe agora está comentada)
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
 import br.udesc.doo2.view.ViewMenuInicial;

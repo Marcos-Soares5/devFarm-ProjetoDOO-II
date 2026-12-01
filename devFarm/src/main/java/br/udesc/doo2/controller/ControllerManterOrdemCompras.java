@@ -5,8 +5,10 @@
 package br.udesc.doo2.controller;
 
 import br.udesc.doo2.dao.DAOPadrao;
-import br.udesc.doo2.dao.ListInsumoDAO;
-import br.udesc.doo2.dao.ListOrdemCompraDAO;
+import br.udesc.doo2.exception.ExcecaoOrdem;
+// ANTES: imports dos DAOs em memória (não eram usados nesta classe; as classes agora estão comentadas)
+// import br.udesc.doo2.dao.ListInsumoDAO;
+// import br.udesc.doo2.dao.ListOrdemCompraDAO;
 import br.udesc.doo2.model.ModelInsumo;
 import br.udesc.doo2.model.ModelOrdemCompras;
 import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
@@ -48,31 +50,34 @@ public class ControllerManterOrdemCompras {
         configuraTela();
     }
 
-    public void setTableModel() {
+    private void setTableModel() {
         visao.setTblListagem(tableOrdem);
         visao.setTblInsumosDetalhes(tableItens);
     }
     
     public void configuraTela(){
+        
         visao.inicializarCbFiltro();
         visao.inicializaCbStatusDetalhe();
         visao.inicializaCbInsumo(insumoDAO.buscarTodos());
+        
         visao.enableDetalhe(false);
+        
         visao.exibirTela(true);
         
     }
     
-    public void addAcaoBtns() {
+    private void addAcaoBtns() {
         //listagem
         visao.addAcaoBtnNovo(e -> novaOrdemCompra());
-        visao.addAcaoBtnEditar(e -> editarProduto());
-        visao.addAcaoBtnExcluir(e -> excluirListagem());
+        visao.addAcaoBtnEditar(e -> EditarProduto());
+        visao.addAcaoBtnExcluir(e -> ExcluirListagem());
         visao.addAcaoBtnFiltrar(e -> filtrar());
         
         //detalhes
         visao.addAcaoBtnVoltar(e -> voltarListagem());
-        visao.addAcaoBtnSalvar(e -> updateOrInsertOC());
-        visao.addAcaoBtnExcluirDetalhe(e -> excluirDetalhe());
+        visao.addAcaoBtnSalvar(e -> UpdateOrInsertOC());
+        visao.addAcaoBtnExcluirDetalhe(e -> ExcluirDetalhe());
         visao.addAcaoBtnAdicionarItem(e -> adicionarInsumo());
     }
 
@@ -84,7 +89,9 @@ public class ControllerManterOrdemCompras {
         carregarOrdem(ordemCompra);
         
         //abrir a tela
-        abrirDetalhe();
+        AbrirDetalhe();
+        
+        
     }
     
     public void carregarOrdem(ModelOrdemCompras oc){
@@ -95,19 +102,22 @@ public class ControllerManterOrdemCompras {
         tableItens.addItens(oc.getInsumo());
     }
     
-    public void abrirDetalhe() {
+    private void AbrirDetalhe() {
         visao.exibirDetalhes(true);
         visao.enableDetalhe(true);
         visao.enableListagem(false);
     }
 
-    public void voltarListagem() {
+    private void voltarListagem() {
+        // NOVO (JPA): recarrega a listagem do banco. Antes a ordem era a mesma lista em memória, então
+        // itens adicionados e não salvos "vazavam" para a listagem; agora só vale o que foi salvo.
+        tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
         visao.exibirListagem(true);
         visao.enableListagem(true);
         visao.enableDetalhe(false);
     }
 
-    public void editarProduto() {
+    private void EditarProduto() {
         //Pegar o produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
         ordemCompra = tableOrdem.getOrdemCompra(linhaSelecionada);
@@ -116,10 +126,10 @@ public class ControllerManterOrdemCompras {
         carregarOrdem(ordemCompra);
         
         //AbrirDetelhe
-        abrirDetalhe();
+        AbrirDetalhe();
     }
     
-    public void excluirListagem() {
+    private void ExcluirListagem() {
         //Produto selecionado
         int linhaSelecionada = visao.getTblListagemSelecionado();
         
@@ -137,7 +147,7 @@ public class ControllerManterOrdemCompras {
         }
     }
     
-    public void excluirDetalhe(){
+    private void ExcluirDetalhe(){
         if (ordemCompra == null)
             return;
         
@@ -148,12 +158,15 @@ public class ControllerManterOrdemCompras {
             visao.apresentaMensagem("Ordem de Compra Excluida!");
         } 
     }
+
     
     public void salvarOrdemCompra(){
         //gets
         String fornecedor = visao.getFornecedor();
         LocalDate Data = LocalDate.parse(visao.getData(), formatoData);
         EnumStatusOrdemCompras status = visao.getStatusDetalhe();
+        
+        
         
         //sets no produto
         ordemCompra.setFornecedor(fornecedor);
@@ -170,19 +183,19 @@ public class ControllerManterOrdemCompras {
         ordemCompra = null;
     }
     
-    public void updateOrInsertOC(){
+    public void UpdateOrInsertOC(){
         
         if (ordemCompra.getCodigo() < 1){
             salvarOrdemCompra();
         } else {
-            atualizarOrdemCompra();
+            AtualizarOrdemCompra();
         }
         
         visao.exibirListagem(true);
         
     }
 
-    public void atualizarOrdemCompra() {
+    private void AtualizarOrdemCompra() {
         
         //gets
         String fornecedor = visao.getFornecedor();
@@ -193,44 +206,59 @@ public class ControllerManterOrdemCompras {
         ordemCompra.setFornecedor(fornecedor);
         ordemCompra.setDataCriacao(Data);
         ordemCompra.setStatus(status);
-        
+
+        // NOVO (JPA): antes bastava alterar o objeto, pois ele era o mesmo da lista em memória.
+        // Agora o objeto veio do banco (já desconectado), então é preciso gravar a alteração (merge/UPDATE).
+        ordemCompraDAO.salvarOrdemCompras(ordemCompra);
+
         tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
-        
+
         visao.apresentaMensagem("Produto atualizado!");
     }
 
-    public void adicionarInsumo() {
-        //get
-        ModelInsumo insumo = visao.getInsumo();
-        int quantidade = visao.getQuantidade();
+    private void adicionarInsumo() {
+       
+            //get
+            ModelInsumo insumo = visao.getInsumo();
+            int quantidade = visao.getQuantidade();
+
+            if (ordemCompra.contemInsumo(insumo)){
+                //pergunta se quer atualizar a quantidade
+                boolean atualizar = visao.confirmar("O insumo \"" + insumo.getDescricao() + "\" já está nesta ordem. Deseja atualizar a quantidade para " + quantidade + "?");
+                
+                if (!atualizar)
+                    return;
+                
+                ordemCompra.atualizarQuantidade(insumo, quantidade);
+                visao.apresentaMensagem("Quantidade atualizada");
+            } else{
+                
+                ordemCompra.addInsumo(insumo, quantidade);
+                visao.apresentaMensagem("Insumo adicionado a ordem de compra.");
+            }
+
+            //atualizar valor
+            visao.setTotal("R$" + ordemCompra.getValorTotal());
+            
+            tableItens.addItens(ordemCompra.getInsumo());
         
-        ordemCompra.addInsumo(insumo, quantidade);
-        
-        //atualizar valor
-        visao.setTotal("R$" + ordemCompra.getValorTotal());
-        
-        //apresentarTela
-        visao.apresentaMensagem("Item Adicionado a Ordem de Compra");
-        
-      
-        tableItens.addItens(ordemCompra.getInsumo());
     }
 
     private void filtrar() {
         //get filtro
         EnumStatusOrdemCompras filtro = visao.getCbFiltro();
         
+        //"Todos" (sem status selecionado): mostra todas as ordens
         if (filtro == null){
             tableOrdem.atualiza(ordemCompraDAO.buscaTodasOrdemCompras());
             return;
         }
         
         //filtro
-        List<ModelOrdemCompras> listFiltro= new ArrayList<>(ordemCompraDAO.filtrar(filtro));
+        List<ModelOrdemCompras> listFiltro = new ArrayList<>(ordemCompraDAO.filtrar(filtro));
         
         //atualiza tabela
         tableOrdem.atualiza(listFiltro);
-        
     }
         
 

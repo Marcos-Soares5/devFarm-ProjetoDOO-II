@@ -4,8 +4,12 @@
  */
 package br.udesc.doo2.controller;
 
-import br.udesc.doo2.dao.ListInsumoDAO;
-import br.udesc.doo2.dao.ListOrdemCompraDAO;
+// ANTES: DAOs em memória
+// import br.udesc.doo2.dao.ListInsumoDAO;
+// import br.udesc.doo2.dao.ListOrdemCompraDAO;
+// NOVO (JPA): DAOs que gravam no banco
+import br.udesc.doo2.dao.JPAInsumoDAO;
+import br.udesc.doo2.dao.JPAOrdemCompraDAO;
 import br.udesc.doo2.repository.ManterInsumoRepositorio;
 import br.udesc.doo2.repository.ManterOrdemComprasRepositorio;
 import br.udesc.doo2.view.ViewManterInsumo;
@@ -21,7 +25,9 @@ import br.udesc.doo2.view.ViewMenuInicial;
 public class ControllerMenuInicial extends ControllerManutencaoPadrao {
     
     private ViewMenuInicial visao;
-    private ManterInsumoRepositorio manterInsumoRepositorio = new ListInsumoDAO();
+    private ManterInsumoRepositorio manterInsumoRepositorio = new JPAInsumoDAO();
+    private ViewManterInsumo viewManterInsumo;
+    private ViewManterOrdemCompras viewManterOrdemCompras;
 
     public ControllerMenuInicial(ViewMenuInicial visao) {
         this.visao = visao;
@@ -40,14 +46,22 @@ public class ControllerMenuInicial extends ControllerManutencaoPadrao {
     }
     
     private void addAcaoManterInsumos() {
-        ViewManterInsumo viewManterInsumo = new ViewManterInsumo();
+        if (viewManterInsumo != null && viewManterInsumo.isDisplayable()) {
+            viewManterInsumo.toFront();
+            return;
+        }
+        viewManterInsumo = new ViewManterInsumo();
         
         ControllerManterInsumo controllerManterInsumo = new ControllerManterInsumo(viewManterInsumo, manterInsumoRepositorio);
     }
     
     private void addAcaoManterOrdemCompras() {
-        ViewManterOrdemCompras viewManterOrdemCompras = new ViewManterOrdemCompras();
-        ManterOrdemComprasRepositorio manterOrdemComprasRepositorio = new ListOrdemCompraDAO();
+        if (viewManterOrdemCompras != null && viewManterOrdemCompras.isDisplayable()) {
+            viewManterOrdemCompras.toFront();
+            return;
+        }
+        viewManterOrdemCompras = new ViewManterOrdemCompras();
+        ManterOrdemComprasRepositorio manterOrdemComprasRepositorio = new JPAOrdemCompraDAO();
         
         ControllerManterOrdemCompras ControllerManterOrdemCompras = new ControllerManterOrdemCompras(viewManterOrdemCompras, manterOrdemComprasRepositorio, manterInsumoRepositorio);
     }
