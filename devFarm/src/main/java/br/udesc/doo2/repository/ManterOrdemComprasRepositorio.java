@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.udesc.doo2.repository;
 
 import br.udesc.doo2.model.ModelOrdemCompras;
@@ -9,7 +5,6 @@ import br.udesc.doo2.model.enumerador.EnumStatusOrdemCompras;
 import java.util.List;
 
 /**
- *
  * @author Marcos
  */
 public interface ManterOrdemComprasRepositorio {

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.udesc.doo2.controller;
 
 import br.udesc.doo2.exception.ExcecaoInsumo;
@@ -11,7 +7,6 @@ import br.udesc.doo2.repository.ManterInsumoRepositorio;
 import br.udesc.doo2.view.ViewManterInsumo;
 
 /**
- *
  * @author Pablo Floriano
  */
 public class ControllerManterInsumo extends ControllerManutencaoPadrao {
@@ -44,7 +39,6 @@ public class ControllerManterInsumo extends ControllerManutencaoPadrao {
     }
     
     public void filtrar() {
-        // Atualiza os totais por tipo (Map) exibidos na tela: ao abrir e após salvar/excluir/ativar
         visao.apresentarTotaisPorTipo(repositorio.totalPorTipo());
         try {
             EnumTipoInsumo tipo = visao.getFiltroTipo();
@@ -108,11 +102,9 @@ public class ControllerManterInsumo extends ControllerManutencaoPadrao {
         }
     }
 
-    // Fluxo principal
     public void salvar() {
         try {
             if (modelo != null && repositorio.possuiOrdemCompra(modelo)) {
-                // Só o status pode mudar
                 modelo.setAtivo(visao.isAtivo());
             } else {
                 String descricao = visao.getDescricao();

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.udesc.doo2.model.table;
 
 import br.udesc.doo2.model.ModelOrdemCompras;
@@ -11,7 +7,6 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 /**
- *
  * @author Marcos
  */
 public class ModelTableOrdemCompra extends AbstractTableModel {
@@ -30,8 +25,6 @@ public class ModelTableOrdemCompra extends AbstractTableModel {
         
         Collections.sort(this.oc);
     }
-    
-    
     
     @Override
     public int getRowCount() {

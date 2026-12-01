@@ -8,24 +8,12 @@ import br.udesc.doo2.utils.JPAUtil;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 
-/**
- * NOVO: substitui o ListOrdemCompraDAO (lista estática em memória). Mesma interface
- * (ManterOrdemComprasRepositorio), mas agora salva no banco SQLite via JPA.
- * Os itens da ordem são gravados junto (cascade = ALL no ModelOrdemCompras).
- */
 public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
-
-    // ANTES: private static List<ModelOrdemCompras> ordemCompras = new ArrayList<>();
-    //        private static boolean exemploCarregado = false;
 
     public JPAOrdemCompraDAO() {
         carregarDadosExemplo();
     }
 
-    /**
-     * Dados de exemplo só para testar a tela (os mesmos de antes).
-     * ANTES: carregava uma única vez por execução (flag estática). AGORA: só se a tabela estiver vazia.
-     */
     private void carregarDadosExemplo() {
         if (!buscaTodasOrdemCompras().isEmpty()) {
             return;
@@ -38,7 +26,6 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
         oc3.setFornecedor("Teste 3");
         oc2.setStatus(EnumStatusOrdemCompras.FINALIZADA);
 
-        // NOVO: a primeira ordem usa a Amoxicilina, mantendo aquele insumo "vinculado a uma ordem de compra"
         ModelInsumo amoxicilina = buscarInsumoPorDescricao("Amoxicilina Injetável");
         if (amoxicilina != null) {
             oc1.addInsumo(amoxicilina, 10);
@@ -62,15 +49,6 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
         }
     }
 
-    /*
-     * ANTES:
-     * @Override
-     * public boolean salvarOrdemCompras(ModelOrdemCompras oc) {
-     *     oc.setCodigo();
-     *     return ordemCompras.add(oc);
-     * }
-     */
-    // NOVO (JPA): código 0 = ordem nova (persist/INSERT); código > 0 = ordem existente (merge/UPDATE)
     @Override
     public boolean salvarOrdemCompras(ModelOrdemCompras oc) {
         EntityManager em = JPAUtil.getEntityManager();
@@ -94,14 +72,6 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
         }
     }
 
-    /*
-     * ANTES:
-     * @Override
-     * public List<ModelOrdemCompras> buscaTodasOrdemCompras() {
-     *     return ordemCompras;
-     * }
-     */
-    // NOVO (JPA): consulta JPQL (slide "Consultando Todos os Registros")
     @Override
     public List<ModelOrdemCompras> buscaTodasOrdemCompras() {
         EntityManager em = JPAUtil.getEntityManager();
@@ -112,14 +82,6 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
         }
     }
 
-    /*
-     * ANTES:
-     * @Override
-     * public boolean deleteOrdemCompra(ModelOrdemCompras oc) {
-     *     return ordemCompras.remove(oc);
-     * }
-     */
-    // NOVO (JPA): busca pelo código e remove; os itens são removidos junto (cascade ALL)
     @Override
     public boolean deleteOrdemCompra(ModelOrdemCompras oc) {
         EntityManager em = JPAUtil.getEntityManager();
@@ -142,10 +104,6 @@ public class JPAOrdemCompraDAO implements ManterOrdemComprasRepositorio {
         }
     }
 
-    /*
-     * ANTES (lista em memória): percorria a lista e comparava oc.getStatus() == filtro.
-     */
-    // NOVO (JPA): o filtro por status é feito direto no banco, com consulta JPQL parametrizada
     @Override
     public List<ModelOrdemCompras> filtrar(EnumStatusOrdemCompras filtro) {
         EntityManager em = JPAUtil.getEntityManager();

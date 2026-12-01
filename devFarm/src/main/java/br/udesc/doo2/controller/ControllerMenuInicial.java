@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.udesc.doo2.controller;
 
-// ANTES: DAOs em memória
-// import br.udesc.doo2.dao.ListInsumoDAO;
-// import br.udesc.doo2.dao.ListOrdemCompraDAO;
-// NOVO (JPA): DAOs que gravam no banco
 import br.udesc.doo2.dao.JPAInsumoDAO;
 import br.udesc.doo2.dao.JPAOrdemCompraDAO;
 import br.udesc.doo2.repository.ManterInsumoRepositorio;
@@ -16,10 +8,7 @@ import br.udesc.doo2.view.ViewManterInsumo;
 import br.udesc.doo2.view.ViewManterOrdemCompras;
 import br.udesc.doo2.view.ViewMenuInicial;
 
-
-
 /**
- *
  * @author Pablo Floriano
  */
 public class ControllerMenuInicial extends ControllerManutencaoPadrao {
@@ -66,5 +55,4 @@ public class ControllerMenuInicial extends ControllerManutencaoPadrao {
         ControllerManterOrdemCompras ControllerManterOrdemCompras = new ControllerManterOrdemCompras(viewManterOrdemCompras, manterOrdemComprasRepositorio, manterInsumoRepositorio);
     }
 
-    
 }
